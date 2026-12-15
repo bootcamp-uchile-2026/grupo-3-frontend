@@ -7,6 +7,7 @@
 @import url('./components/CardPetLove/CardPetLove.css');
 @import url('./components/CardProductoConfirmacion/CardProductoConfirmacion.css');
 @import url('./components/CardTabs/CardTabs.css');
+@import url('./components/AccountSidebar/AccountSidebar.css');
 @import url('./components/CartItem/CartItem.css');
 @import url('./components/CouponBox/CouponBox.css');
 @import url('./components/DatosMascota/DatosMascota.css');
@@ -270,32 +271,6 @@ tbody tr:nth-child(even) {
     background: none;
     font-size: 24px;
     cursor: pointer;
-}
-.menu-contenido-perfil-usuario {
-    display: flex;
-    padding: 30px;
-}
-.menu-perfil {
-    width: 25%;
-    border-right: 1px solid #000;
-}
-.menu-perfil ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.menu-perfil a {
-    text-decoration: none;
-    color: #000;
-}
-.menu-perfil li {
-    margin-bottom: 20px;
-}
-/* =========================
-   CONFIGURACIÓN
-========================= */
-.menu-perfil li.activo {
-    background-color: #e5e5e5;
 }
 #finalizar-compra {
     display: flex;

@@ -4,6 +4,7 @@ import type { ChangeEvent } from "react";
 
 export type UIToggleProps = {
   label?: string;
+  ariaLabel?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
@@ -14,6 +15,7 @@ export type UIToggleProps = {
 
 export function UIToggle({
   label,
+  ariaLabel,
   checked,
   onChange,
   disabled = false,
@@ -49,7 +51,7 @@ export function UIToggle({
         onChange={handleChange}
         disabled={disabled}
         aria-invalid={error || undefined}
-        aria-label={label || "Interruptor"}
+        aria-label={ariaLabel || label || "Interruptor"}
       />
 
       <span className="ui-toggle__track" aria-hidden="true">

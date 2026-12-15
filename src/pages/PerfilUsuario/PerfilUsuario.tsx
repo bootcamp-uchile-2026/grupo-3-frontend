@@ -1,56 +1,13 @@
 import { Link } from "react-router-dom";
+import { AccountSidebar } from "../../components/AccountSidebar";
 
 export function PerfilUsuario() {
   return (
     <>
-      <div className="menu-contenido-perfil-usuario">
+      <div className="perfil-usuario-page">
 
           {/* MENÚ LATERAL */}
-          <nav className="menu-perfil">
-            <ul>
-              <li>
-                <Link to="/mi-perfil/perfil-mascota">
-                  Mis mascotas
-                </Link>
-              </li>
-
-              <li>
-                <a aria-disabled="true">
-                  Seguimiento de pedido
-                </a>
-              </li>
-
-              <li>
-                <Link to="/mi-perfil/perfil-usuario">
-                  Detalles de la cuenta
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/mi-perfil/configuracion">
-                  Configuración
-                </Link>
-              </li>
-
-              <li>
-                <a aria-disabled="true">
-                  Métodos de pago
-                </a>
-              </li>
-
-              <li>
-                <a aria-disabled="true">
-                  Historial de compras
-                </a>
-              </li>
-
-              <li>
-                <a aria-disabled="true">
-                  Direcciones
-                </a>
-              </li>
-            </ul>
-          </nav>
+          <AccountSidebar activeItem="account" />
 
           {/* PERFIL */}
           <section className="contenido-perfil">
