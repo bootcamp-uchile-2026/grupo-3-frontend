@@ -296,3 +296,21 @@
   flex-direction: column;
   gap: 20px;
 }
+
+.perfil-usuario-page {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 824px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 239px minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+  .perfil-usuario-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-zero);
+  }
+}
