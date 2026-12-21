@@ -12,35 +12,269 @@
     margin-bottom: 20px;
 }
 
-.tab-head-examen {
+.historial-medico {
+    padding: var(--space-xl-4) var(--space-xl-5);
+    color: var(--b-n-30-color);
+    font-family: var(--font-family-primary), sans-serif;
+}
+
+.historial-medico__layout {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 10px;
-    margin-bottom: 20px;
-    grid-column: 1/2;
-    grid-row: 1/2;
+    grid-template-columns: minmax(240px, 0.34fr) minmax(0, 0.66fr);
+    align-items: start;
+    gap: var(--space-xl-3);
 }
 
-#examenes {
+.historial-medico__mascota {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 20px;
+    gap: var(--space-base);
 }
 
-#examenes .tabla-wrapper {
-    grid-column: 1/2;
-    grid-row: 2/3;
+.historial-medico__volver {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: var(--space-sm);
+    width: fit-content;
+    color: var(--primario-90-color);
+    font-size: var(--font-size-body-m);
+    font-weight: 600;
 }
 
-#examenes .visual-examen {
-    grid-column: 2/3;
-    grid-row: 1/3;
-    overflow-y: auto;
+.historial-medico__volver:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
 }
 
-.visual-examen img {
-    width: 100%;
+.historial-medico__contenido {
+    min-width: 0;
+}
+
+.historial-medico__contenido > h1,
+.historial-medico--no-encontrada h1 {
+    margin-bottom: var(--space-xl);
+    font-family: var(--font-family-heading-s), sans-serif;
+    font-size: var(--font-size-heading-s);
+    line-height: var(--line-height-heading-s);
+}
+
+.historial-medico .tab-buttons {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+    border-bottom: var(--space-px) solid var(--b-n-140-color);
+}
+
+.historial-medico .tab-btn {
+    min-height: 44px;
+    padding: var(--space-sm) var(--space-base);
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-none) var(--radius-none);
+    background: transparent;
+    color: var(--b-n-70-color);
+    font-family: var(--font-family-primary), sans-serif;
+    font-size: var(--font-size-body-m);
+}
+
+.historial-medico .tab-btn.active {
+    border-bottom: var(--size-xxs) solid var(--primario-100-color);
+    color: var(--primario-90-color);
+    font-weight: 600;
+}
+
+.historial-medico .tab-btn:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
+}
+
+.historial-medico__panel--vacunas .tab-head-vacuna {
+    align-items: center;
+    gap: var(--space-base);
+    margin-bottom: var(--space-xl);
+}
+
+.historial-medico__panel--vacunas .filtro-tabla {
+    grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
+    align-items: start;
+    gap: var(--space-base);
+}
+
+.historial-consultas__encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-base);
+    margin-bottom: var(--space-xl);
+}
+
+.historial-consultas__encabezado h2 {
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+}
+
+.historial-medico__panel--consultas .filtro-tabla {
+    grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
+    align-items: start;
+    gap: var(--space-base);
+}
+
+.historial-consultas__lista {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-base);
+}
+
+.historial-consultas__tarjeta {
+    display: grid;
+    gap: var(--space-base);
+    min-width: 0;
+    padding: var(--space-xl);
+    border: var(--space-px) solid var(--terciario-130-color);
+    border-radius: var(--radius-xl);
+    background-color: var(--terciario-150-color);
+}
+
+.historial-consultas__tarjeta-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-base);
+}
+
+.historial-consultas__tarjeta-encabezado h3 {
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+}
+
+.historial-consultas__tarjeta-encabezado span {
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-s);
+}
+
+.historial-consultas__datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-base);
+    margin: 0;
+}
+
+.historial-consultas__datos > div {
+    min-width: 0;
+}
+
+.historial-consultas__datos dt {
+    margin-bottom: var(--space-xs);
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-xs);
+}
+
+.historial-consultas__datos dd {
+    margin: 0;
+    font-size: var(--font-size-body-s);
+    line-height: var(--line-height-body-s);
+    overflow-wrap: anywhere;
+}
+
+.historial-consultas__vacio {
+    padding: var(--space-xl);
+    border: var(--space-px) solid var(--b-n-140-color);
+    border-radius: var(--radius-xl);
+    color: var(--b-n-70-color);
+    text-align: center;
+}
+
+.historial-vacunas__lista {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-base);
+}
+
+.historial-vacunas__tarjeta {
+    display: grid;
+    gap: var(--space-base);
+    min-width: 0;
+    padding: var(--space-xl);
+    border: var(--space-px) solid var(--terciario-130-color);
+    border-radius: var(--radius-xl);
+    background-color: var(--terciario-150-color);
+}
+
+.historial-vacunas__encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-base);
+}
+
+.historial-vacunas__encabezado h2 {
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+}
+
+.historial-vacunas__encabezado span {
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-s);
+}
+
+.historial-vacunas__datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-base);
+    margin: 0;
+}
+
+.historial-vacunas__datos > div {
+    min-width: 0;
+}
+
+.historial-vacunas__datos dt {
+    margin-bottom: var(--space-xs);
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-xs);
+}
+
+.historial-vacunas__datos dd {
+    margin: 0;
+    font-size: var(--font-size-body-s);
+    line-height: var(--line-height-body-s);
+    overflow-wrap: anywhere;
+}
+
+.historial-vacunas__detalle {
+    grid-column: 1 / -1;
+}
+
+.historial-vacunas__vacio {
+    padding: var(--space-xl);
+    border: var(--space-px) solid var(--b-n-140-color);
+    border-radius: var(--radius-xl);
+    color: var(--b-n-70-color);
+    text-align: center;
+}
+
+.historial-medico--no-encontrada {
+    display: flex;
+    min-height: 320px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-base);
+    text-align: center;
+}
+
+.historial-medico--no-encontrada h1 {
+    margin: 0;
+}
+
+.historial-medico--no-encontrada > a {
+    color: var(--primario-90-color);
+    font-size: var(--font-size-body-m);
+    text-decoration: underline;
+    text-underline-offset: var(--space-xs-2);
 }
 
 .tabla-wrapper {
@@ -52,4 +286,473 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .historial-medico {
+        padding: var(--space-xl-2) var(--space-base);
+    }
+
+    .historial-medico__layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+    }
+
+    .historial-medico__mascota {
+        max-width: 360px;
+    }
+
+    .historial-medico__panel--vacunas .filtro-tabla {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .historial-medico__panel--consultas .filtro-tabla {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.modal-section--vacuna {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: var(--space-xl);
+    background-color: rgba(25, 20, 18, 0.58);
+}
+
+.modal-section--vacuna .modal-container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 840px;
+    max-height: calc(100dvh - var(--space-xl) - var(--space-xl));
+    overflow-y: auto;
+    margin: auto 0;
+    padding: var(--space-xl-2);
+    box-sizing: border-box;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background-color: var(--b-n-blanco-color);
+    box-shadow: 0 16px 48px rgba(25, 20, 18, 0.2);
+}
+
+.modal-section--vacuna .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-base);
+    margin-bottom: var(--space-xl);
+}
+
+.modal-section--vacuna .modal-title {
+    margin: 0;
+    color: var(--b-n-30-color);
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-heading-xs);
+    line-height: var(--line-height-heading-xs);
+}
+
+.modal-section--vacuna .modal-close {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--b-n-50-color);
+    cursor: pointer;
+}
+
+.modal-section--vacuna .modal-close svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+}
+
+.modal-section--vacuna .modal-close:hover {
+    background-color: var(--b-n-150-color);
+}
+
+.modal-section--vacuna .modal-close:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
+}
+
+.modal-section--vacuna .modal-container > form {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+.modal-section--vacuna .vacuna-modal__seccion {
+    display: grid;
+    gap: var(--space-base);
+}
+
+.modal-section--vacuna .vacuna-modal__seccion h4 {
+    margin: 0;
+    color: var(--b-n-30-color);
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+}
+
+.modal-section--vacuna .vacuna-modal__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-base);
+}
+
+.modal-section--vacuna .vacuna-modal__campo {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-xs);
+}
+
+.modal-section--vacuna .vacuna-modal__campo > label,
+.modal-section--vacuna .vacuna-modal__certificado > label {
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-s);
+    font-weight: 500;
+}
+
+.modal-section--vacuna .vacuna-modal__campo > select {
+    width: 100%;
+    min-height: var(--size-4xl);
+    padding: var(--space-xs) var(--space-base);
+    border: var(--space-px) solid var(--b-n-150-color);
+    border-radius: var(--radius-3xl);
+    background-color: var(--b-n-blanco-color);
+    color: var(--b-n-60-color);
+    font: inherit;
+}
+
+.modal-section--vacuna .vacuna-modal__campo > select:focus-visible,
+.modal-section--vacuna .vacuna-modal__certificado input:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
+}
+
+.modal-section--vacuna .vacuna-modal__control-sin-label .ui-input__label {
+    display: none;
+}
+
+.modal-section--vacuna .vacuna-modal__certificado {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.modal-section--vacuna .vacuna-modal__certificado input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-xs);
+    border: var(--space-px) dashed var(--b-n-150-color);
+    border-radius: var(--radius-m);
+    background-color: var(--b-n-blanco-color);
+    color: var(--b-n-60-color);
+    font: inherit;
+}
+
+.modal-section--vacuna .vacuna-modal__certificado p {
+    margin: 0;
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-xs);
+}
+
+.modal-section--vacuna .vacuna-modal__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-base);
+}
+
+@media (max-width: 600px) {
+    .modal-section--vacuna {
+        padding: var(--space-base);
+    }
+
+    .modal-section--vacuna .modal-container {
+        max-height: calc(100dvh - var(--space-base) - var(--space-base));
+        padding: var(--space-xl) var(--space-base);
+    }
+
+    .modal-section--vacuna .vacuna-modal__campos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modal-section--vacuna .vacuna-modal__acciones {
+        flex-direction: column-reverse;
+    }
+
+    .modal-section--vacuna .vacuna-modal__acciones .ui-button {
+        width: 100%;
+    }
+}
+
+.modal-section--consulta,
+.modal-section--examen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: var(--space-xl);
+    background-color: rgba(25, 20, 18, 0.58);
+}
+
+.modal-section--consulta .modal-container,
+.modal-section--examen .modal-container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 840px;
+    max-height: calc(100dvh - var(--space-xl) - var(--space-xl));
+    overflow-y: auto;
+    margin: auto 0;
+    padding: var(--space-xl-2);
+    box-sizing: border-box;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background-color: var(--b-n-blanco-color);
+    box-shadow: 0 16px 48px rgba(25, 20, 18, 0.2);
+}
+
+.modal-section--consulta .modal-header,
+.modal-section--examen .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-base);
+    margin-bottom: var(--space-xl);
+}
+
+.modal-section--consulta .modal-title,
+.modal-section--examen .modal-title {
+    margin: 0;
+    color: var(--b-n-30-color);
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-heading-xs);
+    line-height: var(--line-height-heading-xs);
+}
+
+.modal-section--consulta .modal-close,
+.modal-section--examen .modal-close {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--b-n-50-color);
+    cursor: pointer;
+}
+
+.modal-section--consulta .modal-close svg,
+.modal-section--examen .modal-close svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+}
+
+.modal-section--consulta .modal-close:hover,
+.modal-section--examen .modal-close:hover {
+    background-color: var(--b-n-150-color);
+}
+
+.modal-section--consulta .modal-close:focus-visible,
+.modal-section--examen .modal-close:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
+}
+
+.modal-section--consulta .modal-container > form,
+.modal-section--examen .modal-container > form {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+.modal-section--consulta .consulta-modal__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-base);
+}
+
+.modal-section--consulta .consulta-modal__campos .form-group {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-xs);
+}
+
+.modal-section--consulta .consulta-modal__campos .form-group:first-child {
+    grid-column: 1 / -1;
+}
+
+.modal-section--consulta .consulta-modal__campos .form-group label {
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-s);
+    font-weight: 500;
+}
+
+.modal-section--consulta .consulta-modal__campos input,
+.modal-section--consulta .consulta-modal__campos textarea {
+    width: 100%;
+    min-height: var(--size-4xl);
+    padding: var(--space-xs) var(--space-base);
+    box-sizing: border-box;
+    border: var(--space-px) solid var(--b-n-150-color);
+    border-radius: var(--radius-3xl);
+    background-color: var(--b-n-blanco-color);
+    color: var(--b-n-60-color);
+    font: inherit;
+}
+
+.modal-section--consulta .consulta-modal__campos textarea {
+    min-height: 120px;
+    border-radius: var(--radius-xl);
+    resize: vertical;
+}
+
+.modal-section--consulta .consulta-modal__campos input:focus-visible,
+.modal-section--consulta .consulta-modal__campos textarea:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
+}
+
+.modal-section--consulta .consulta-modal__acciones,
+.modal-section--examen .examen-modal__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-base);
+}
+
+@media (max-width: 600px) {
+    .modal-section--consulta,
+    .modal-section--examen {
+        padding: var(--space-base);
+    }
+
+    .modal-section--consulta .modal-container,
+    .modal-section--examen .modal-container {
+        max-height: calc(100dvh - var(--space-base) - var(--space-base));
+        padding: var(--space-xl) var(--space-base);
+    }
+
+    .modal-section--consulta .consulta-modal__campos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modal-section--consulta .consulta-modal__campos .form-group:first-child {
+        grid-column: auto;
+    }
+
+    .modal-section--consulta .consulta-modal__acciones,
+    .modal-section--examen .examen-modal__acciones {
+        flex-direction: column-reverse;
+    }
+
+    .modal-section--consulta .consulta-modal__acciones .ui-button,
+    .modal-section--examen .examen-modal__acciones .ui-button {
+        width: 100%;
+    }
+}
+
+.modal-section--examen .examen-modal__seccion {
+    display: grid;
+    gap: var(--space-base);
+}
+
+.modal-section--examen .examen-modal__seccion h4 {
+    margin: 0;
+    color: var(--b-n-30-color);
+    font-family: var(--font-family-heading-xs), sans-serif;
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+}
+
+.modal-section--examen .examen-modal__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-base);
+}
+
+.modal-section--examen .examen-modal__campos .form-group {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-xs);
+}
+
+.modal-section--examen .examen-modal__campos .form-group label,
+.modal-section--examen .examen-modal__resultado > label {
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-s);
+    font-weight: 500;
+}
+
+.modal-section--examen .examen-modal__campos input,
+.modal-section--examen .examen-modal__campos select {
+    width: 100%;
+    min-height: var(--size-4xl);
+    padding: var(--space-xs) var(--space-base);
+    box-sizing: border-box;
+    border: var(--space-px) solid var(--b-n-150-color);
+    border-radius: var(--radius-3xl);
+    background-color: var(--b-n-blanco-color);
+    color: var(--b-n-60-color);
+    font: inherit;
+}
+
+.modal-section--examen .examen-modal__campos input:focus-visible,
+.modal-section--examen .examen-modal__campos select:focus-visible,
+.modal-section--examen .examen-modal__resultado input:focus-visible {
+    outline: var(--size-xxs) solid var(--primario-90-color);
+    outline-offset: var(--size-xxs);
+}
+
+.modal-section--examen .examen-modal__resultado {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.modal-section--examen .examen-modal__resultado input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-xs);
+    border: var(--space-px) dashed var(--b-n-150-color);
+    border-radius: var(--radius-m);
+    background-color: var(--b-n-blanco-color);
+    color: var(--b-n-60-color);
+    font: inherit;
+}
+
+.modal-section--examen .examen-modal__resultado p {
+    margin: 0;
+    color: var(--b-n-70-color);
+    font-size: var(--font-size-body-xs);
+}
+
+@media (max-width: 600px) {
+    .modal-section--examen .examen-modal__campos {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

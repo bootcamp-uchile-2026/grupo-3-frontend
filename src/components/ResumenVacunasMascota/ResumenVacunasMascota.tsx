@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
 
-export function ResumenVacunasMascota() {
+type ResumenVacunasMascotaProps = {
+    petId: string
+}
+
+export function ResumenVacunasMascota({ petId }: ResumenVacunasMascotaProps) {
     return (
         <article className="bloque-vacunas">
             <div className="encabezado-bloque">
@@ -26,7 +30,7 @@ export function ResumenVacunasMascota() {
                     <span>17/08/2026</span>
                     <span>Renovar 17/08/2029</span>
 
-                    <Link to="/mi-perfil/perfil-mascota/historial-medico">
+                    <Link to={`/mi-perfil/perfil-mascota/${petId}/historial-medico?tab=vacunas`}>
                         Ver registro completo
                     </Link>
                 </div>

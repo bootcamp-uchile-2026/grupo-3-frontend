@@ -9,7 +9,7 @@ export function Configuracion() {
           <nav className="menu-perfil">
             <ul>
               <li>
-                <Link to="/mi-perfil/perfil-mascota">Mis mascotas</Link>
+                <Link to="/mi-perfil/mascotas">Mis mascotas</Link>
               </li>
 
               <li>

@@ -1,10 +1,15 @@
 import { useEffect, type ReactNode } from "react";
+import { IconX } from "../UIKit/UIIcons/IconX";
 
 type ModalProps = {
   titulo: string;
   onClose: () => void;
   onSubmit: (data: FormData) => void;
   children: ReactNode;
+  className?: string;
+  closeButtonLabel?: string;
+  closeIconSize?: number;
+  actions?: ReactNode;
 };
 
 export function Campo({ label, id, children }: { label: string; id: string; children: ReactNode }) {
@@ -16,7 +21,16 @@ export function Campo({ label, id, children }: { label: string; id: string; chil
   );
 }
 
-export function ModalClinicaVet({ titulo, onClose, onSubmit, children }: ModalProps) {
+export function ModalClinicaVet({
+  titulo,
+  onClose,
+  onSubmit,
+  children,
+  className,
+  closeButtonLabel,
+  closeIconSize,
+  actions,
+}: ModalProps) {
   // Cerrar con Escape
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -32,15 +46,31 @@ export function ModalClinicaVet({ titulo, onClose, onSubmit, children }: ModalPr
   };
 
   return (
-    <section className="modal-section">
+    <section className={["modal-section", className].filter(Boolean).join(" ")}>
       <div className="modal-container">
-        <h3 className="modal-title">{titulo}</h3>
+        {closeButtonLabel ? (
+          <div className="modal-header">
+            <h3 className="modal-title">{titulo}</h3>
+            <button
+              type="button"
+              className="modal-close"
+              aria-label={closeButtonLabel}
+              onClick={onClose}
+            >
+              <IconX size={closeIconSize ?? 18} color="currentColor" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <h3 className="modal-title">{titulo}</h3>
+        )}
         <form onSubmit={handleSubmit}>
           {children}
-          <div className="form-row">
-            <button type="button" onClick={onClose}>Cancel</button>
-            <button type="submit">Ok</button>
-          </div>
+          {actions ?? (
+            <div className="form-row">
+              <button type="button" onClick={onClose}>Cancel</button>
+              <button type="submit">Ok</button>
+            </div>
+          )}
         </form>
       </div>
     </section>

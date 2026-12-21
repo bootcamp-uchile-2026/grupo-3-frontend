@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiltroClinicaVet, FILTROS_VACIOS, filtrar, type Filtros } from "../FiltroClinicaVet/FiltroClinicaVet";
 import { Campo, ModalClinicaVet } from "../ModalClinicaVet/ModalClinicaVet";
+import UIButton from "../UIKit/UIButton/UIButton";
 
 type Consulta = {
   id: number;
@@ -26,54 +27,76 @@ export function TabConsultas() {
   };
   return (
     <>
-      <button type="button" className="btn-1 btn-add" onClick={() => setModalAbierto(true)}>Agregar Consulta</button>
+      <div className="historial-consultas__encabezado">
+        <h2>Registro de consultas</h2>
+        <button type="button" className="btn-1" onClick={() => setModalAbierto(true)}>Agregar Consulta</button>
+      </div>
 
       <div className="filtro-tabla">
         <FiltroClinicaVet prefix="consultas" onBuscar={setFiltros} />
 
-        <div className="tabla-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Clínica</th>
-                <th>Veterinario</th>
-                <th>Fecha</th>
-                <th>Descripción</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filas.map((c) => (
-                <tr key={c.id}>
-                  <td>{c.clinica}</td>
-                  <td>{c.veterinario}</td>
-                  <td>{c.fecha}</td>
-                  <td>{c.descripcion}</td>
-                  <td></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="historial-consultas__lista">
+          {filas.map((consulta) => (
+            <article className="historial-consultas__tarjeta" key={consulta.id}>
+              <div className="historial-consultas__tarjeta-encabezado">
+                <h3>{consulta.descripcion}</h3>
+                <span>{consulta.fecha}</span>
+              </div>
+              <dl className="historial-consultas__datos">
+                <div>
+                  <dt>Clínica</dt>
+                  <dd>{consulta.clinica}</dd>
+                </div>
+                <div>
+                  <dt>Veterinario</dt>
+                  <dd>{consulta.veterinario}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+          {filas.length === 0 && (
+            <p className="historial-consultas__vacio">
+              No se encontraron consultas.
+            </p>
+          )}
         </div>
       </div>
       {modalAbierto && (
         <ModalClinicaVet
-          titulo="Agregar / Editar consulta"
+          titulo="Registrar consulta"
+          className="modal-section--consulta"
+          closeButtonLabel="Cerrar modal"
+          closeIconSize={22}
           onClose={() => setModalAbierto(false)}
           onSubmit={handleGuardar}
+          actions={
+            <div className="consulta-modal__acciones">
+              <UIButton variant="tertiary" size="M" onClick={() => setModalAbierto(false)}>
+                Cancelar
+              </UIButton>
+              <UIButton variant="primary" size="M" type="submit">
+                Registrar consulta
+              </UIButton>
+            </div>
+          }
         >
-          <Campo label="Clínica" id="consulta-clinica">
-            <input type="text" id="consulta-clinica" name="clinica" />
-          </Campo>
-          <Campo label="Veterinario" id="consulta-vet">
-            <input type="text" id="consulta-vet" name="veterinario" />
-          </Campo>
-          <Campo label="Fecha" id="consulta-fecha">
-            <input type="date" id="consulta-fecha" name="fecha" />
-          </Campo>
-          <Campo label="Descripción" id="consulta-desc">
-            <textarea id="consulta-desc" name="descripcion" rows={10} />
-          </Campo>
+          <div className="consulta-modal__campos">
+            <Campo label="Motivo" id="consulta-desc">
+              <textarea id="consulta-desc" name="descripcion" rows={4} />
+            </Campo>
+            <Campo label="Fecha de atención" id="consulta-fecha">
+              <input type="date" id="consulta-fecha" name="fecha" />
+            </Campo>
+            <Campo label="Tipo" id="consulta-tipo">
+              <input type="text" id="consulta-tipo" name="tipo" />
+            </Campo>
+            <Campo label="Clínica" id="consulta-clinica">
+              <input type="text" id="consulta-clinica" name="clinica" />
+            </Campo>
+            <Campo label="Veterinario" id="consulta-vet">
+              <input type="text" id="consulta-vet" name="veterinario" />
+            </Campo>
+          </div>
         </ModalClinicaVet>
       )}
     </>

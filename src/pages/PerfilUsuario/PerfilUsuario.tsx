@@ -9,7 +9,7 @@ export function PerfilUsuario() {
           <nav className="menu-perfil">
             <ul>
               <li>
-                <Link to="/mi-perfil/perfil-mascota">
+                <Link to="/mi-perfil/mascotas">
                   Mis mascotas
                 </Link>
               </li>
@@ -64,7 +64,7 @@ export function PerfilUsuario() {
               </a>
 
               <Link
-                to="/mi-perfil/perfil-mascota"
+                to="/mi-perfil/mascotas"
                 className="tarjeta-perfil"
               >
                 <h2>Mis mascotas</h2>
