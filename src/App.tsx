@@ -8,6 +8,7 @@ import { Configuracion } from './pages/Configuracion/Configuracion'
 import { ConfirmacionPedido } from './pages/ConfirmacionPedido/ConfirmacionPedido'
 import { HistorialMedico } from './pages/HistorialMedico/HistorialMedico'
 import { Home } from './pages/Home/Home'
+import { MisMascotas } from './pages/MisMascotas/MisMascotas'
 import { PerfilMascota } from './pages/PerfilMascota/PerfilMascota'
 import { PerfilUsuario } from './pages/PerfilUsuario/PerfilUsuario'
 import { ProductoIndividual } from './pages/ProductoIndividual/ProductoIndividual'
@@ -37,9 +38,12 @@ function App() {
         <Route path="carrito-compras/confirmacion-pedido" element={<ConfirmacionPedido />} />
 
         <Route path="mi-perfil/perfil-usuario" element={<PerfilUsuario />} />
+        <Route path="mi-perfil/mascotas" element={<MisMascotas />} />
         <Route path="mi-perfil/configuracion" element={<Configuracion />} />
         <Route path="mi-perfil/perfil-mascota" element={<PerfilMascota />} />
+        <Route path="mi-perfil/perfil-mascota/:petId" element={<PerfilMascota />} />
         <Route path="mi-perfil/perfil-mascota/historial-medico" element={<HistorialMedico />} />
+        <Route path="mi-perfil/perfil-mascota/:petId/historial-medico" element={<HistorialMedico />} />
 
         <Route
           path="servicios-veterinarios/agendar-veterinario-lista-servicios"

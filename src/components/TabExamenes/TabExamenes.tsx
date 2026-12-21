@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from "react";
 import { Campo, ModalClinicaVet } from "../ModalClinicaVet/ModalClinicaVet";
-import "./TabExamenes.css";
+import UIButton from "../UIKit/UIButton/UIButton";
 
 type Examen = {
     id: number;
@@ -54,8 +54,15 @@ export function TabExamenes() {
     };
     return (
         <>
-            <div className="tab-head-examen">
-                <div className="filtro-wrapper">
+            <div className="historial-examenes__encabezado">
+                <h2>Registro de exámenes</h2>
+                <button type="button" className="btn-1" onClick={() => setModalAbierto(true)}>
+                    Agregar Examen
+                </button>
+            </div>
+
+            <div className="historial-examenes__contenedor">
+                <div className="historial-examenes__filtros">
                     <form className="form-row" onSubmit={(e) => e.preventDefault()}>
                         <div className="form-group">
                             <label htmlFor="examenes-buscar">Examen</label>
@@ -113,68 +120,86 @@ export function TabExamenes() {
                     </form>
                 </div>
 
-                <button type="button" className="btn-1" onClick={() => setModalAbierto(true)}>
-                    Agregar Examen
-                </button>
-            </div>
-
-            <div className="tabla-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Clínica</th>
-                            <th>Veterinario</th>
-                            <th>Fecha</th>
-                            <th>Examen</th>
-                            <th>Detalles</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {filas.map((x) => (
-                            <tr key={x.id}>
-                                <td>{x.clinica}</td>
-                                <td></td>
-                                <td>{x.fecha}</td>
-                                <td>{x.nombre}</td>
-                                <td>{x.tipo}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <div className="visual-examen">
-                <img src="https://placehold.co/612x792.png" alt="" />
+                <div className="historial-examenes__lista">
+                    {filas.map((examen) => (
+                        <article className="historial-examenes__tarjeta" key={examen.id}>
+                            <div className="historial-examenes__tarjeta-encabezado">
+                                <h3>{examen.nombre}</h3>
+                                <span>{examen.fecha}</span>
+                            </div>
+                            <dl className="historial-examenes__datos">
+                                <div>
+                                    <dt>Tipo</dt>
+                                    <dd>{examen.tipo}</dd>
+                                </div>
+                                <div>
+                                    <dt>Clínica</dt>
+                                    <dd>{examen.clinica}</dd>
+                                </div>
+                            </dl>
+                        </article>
+                    ))}
+                    {filas.length === 0 && (
+                        <p className="historial-examenes__vacio">
+                            No se encontraron exámenes.
+                        </p>
+                    )}
+                </div>
             </div>
             {modalAbierto && (
                 <ModalClinicaVet
-                    titulo="Agregar / Editar examen"
+                    titulo="Registrar examen"
+                    className="modal-section--examen"
+                    closeButtonLabel="Cerrar modal"
+                    closeIconSize={22}
                     onClose={() => setModalAbierto(false)}
                     onSubmit={handleGuardar}
+                    actions={
+                        <div className="examen-modal__acciones">
+                            <UIButton variant="tertiary" size="M" onClick={() => setModalAbierto(false)}>
+                                Cancelar
+                            </UIButton>
+                            <UIButton variant="primary" size="M" type="submit">
+                                Registrar examen
+                            </UIButton>
+                        </div>
+                    }
                 >
-                    <div className="form-row">
-                        <Campo label="Examen" id="examen-nombre">
-                            <input type="text" id="examen-nombre" name="nombre" />
-                        </Campo>
-                        <Campo label="Tipo" id="examen-tipo">
-                            <select id="examen-tipo" name="tipo">
-                                {TIPOS.map((t) => (
-                                    <option key={t} value={t}>{t}</option>
-                                ))}
-                            </select>
-                        </Campo>
-                        <Campo label="Fecha" id="examen-fecha">
-                            <input type="date" id="examen-fecha" name="fecha" />
-                        </Campo>
+                    <section className="examen-modal__seccion" aria-labelledby="examen-info-heading">
+                        <h4 id="examen-info-heading">Información del examen</h4>
+                        <div className="examen-modal__campos">
+                            <Campo label="Nombre del examen" id="examen-nombre">
+                                <input type="text" id="examen-nombre" name="nombre" />
+                            </Campo>
+                            <Campo label="Fecha del examen" id="examen-fecha">
+                                <input type="date" id="examen-fecha" name="fecha" />
+                            </Campo>
+                            <Campo label="Veterinario responsable" id="examen-veterinario">
+                                <input type="text" id="examen-veterinario" name="veterinario" />
+                            </Campo>
+                            <Campo label="Clínica veterinaria" id="examen-clinica">
+                                <input type="text" id="examen-clinica" name="clinica" />
+                            </Campo>
+                            <Campo label="Tipo" id="examen-tipo">
+                                <select id="examen-tipo" name="tipo">
+                                    {TIPOS.map((t) => (
+                                        <option key={t} value={t}>{t}</option>
+                                    ))}
+                                </select>
+                            </Campo>
+                        </div>
+                    </section>
+
+                    <div className="examen-modal__resultado">
+                        <label htmlFor="examen-resultado">Adjuntar resultado</label>
+                        <input
+                            type="file"
+                            id="examen-resultado"
+                            name="resultado"
+                            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                        />
+                        <p>Selecciona un archivo PDF, JPG/JPEG o PNG. El archivo permanece en este dispositivo.</p>
                     </div>
-
-                    <Campo label="Clínica" id="examen-clinica">
-                        <input type="text" id="examen-clinica" name="clinica" />
-                    </Campo>
-
-                    <Campo label="Documento" id="examen-doc">
-                        <input type="file" id="examen-doc" name="doc" />
-                    </Campo>
                 </ModalClinicaVet>
             )}
         </>

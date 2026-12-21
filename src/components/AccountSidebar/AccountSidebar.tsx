@@ -33,7 +33,7 @@ type SidebarItem = {
 
 const sidebarItems: SidebarItem[] = [
   { id: "account", label: "Mi cuenta", icon: IconUser, to: "/mi-perfil/perfil-usuario" },
-  { id: "pets", label: "Mis mascotas", icon: IconPaw, to: "/mi-perfil/perfil-mascota" },
+  { id: "pets", label: "Mis mascotas", icon: IconPaw, to: "/mi-perfil/mascotas" },
   { id: "orders", label: "Mis pedidos", icon: IconHistory },
   { id: "notifications", label: "Notificaciones", icon: IconBell, to: "/mi-perfil/configuracion" },
   { id: "payment", label: "Métodos de pago", icon: IconCreditCard },

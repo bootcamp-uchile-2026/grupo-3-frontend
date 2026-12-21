@@ -1,15 +1,70 @@
-export function DatosMascota() {
+import { IconBirthdayCake } from '../UIKit/UIIcons/IconBirthdayCake'
+import { IconFemale } from '../UIKit/UIIcons/IconFemale'
+import { IconMale } from '../UIKit/UIIcons/IconMale'
+import { IconPaw } from '../UIKit/UIIcons/IconPaw'
+
+type DatosMascotaProps = {
+  name: string
+  photo: string
+  species: string
+  age: string
+  sex: string
+}
+
+export function DatosMascota({ name, photo, species, age, sex }: DatosMascotaProps) {
   return (
     <section className="datos-mascota">
       <div className="imagen-mascota">
         <img
-          src="https://placehold.co/250x250"
-          alt="Imagen de la mascota"
+          src={photo}
+          alt={`Foto de ${name}`}
         />
       </div>
 
-      <h1>Nombre de Mascota</h1>
-      <p>Raza - Edad - Género</p>
+      <h1>{name}</h1>
+      <dl className="datos-mascota__caracteristicas">
+        <div className="datos-mascota__fila">
+          <dt>
+            <IconPaw
+              className="datos-mascota__icono"
+              size={20}
+              aria-hidden="true"
+            />
+            Raza
+          </dt>
+          <dd>{species}</dd>
+        </div>
+        <div className="datos-mascota__fila">
+          <dt>
+            {sex === 'Hembra' ? (
+              <IconFemale
+                className="datos-mascota__icono"
+                size={20}
+                aria-hidden="true"
+              />
+            ) : (
+              <IconMale
+                className="datos-mascota__icono"
+                size={20}
+                aria-hidden="true"
+              />
+            )}
+            Sexo
+          </dt>
+          <dd>{sex}</dd>
+        </div>
+        <div className="datos-mascota__fila">
+          <dt>
+            <IconBirthdayCake
+              className="datos-mascota__icono"
+              size={20}
+              aria-hidden="true"
+            />
+            Edad
+          </dt>
+          <dd>{age}</dd>
+        </div>
+      </dl>
     </section>
   )
 }

@@ -21,7 +21,7 @@ export function PerfilUsuario() {
               </a>
 
               <Link
-                to="/mi-perfil/perfil-mascota"
+                to="/mi-perfil/mascotas"
                 className="tarjeta-perfil"
               >
                 <h2>Mis mascotas</h2>

@@ -25,6 +25,7 @@
 @import url('./components/ProductoIndividual/ResumenProducto/ResumenProducto.css');
 @import url('./components/ProductoIndividual/ResumenResenas/ResumenResenas.css');
 @import url('./components/QuantityStepper/QuantityStepper.css');
+@import url('./components/TabExamenes/TabExamenes.css');
 @import url('./pages/Tienda/Tienda.css');
 @import url('./pages/UI/UIKitIcons/UIKitIcons.css');
 @import url('./layout/Footer/Footer.css');
@@ -38,6 +39,7 @@
 @import url('./pages/HistorialMedico/HistorialMedico.css');
 @import url('./pages/Home/Home.css');
 @import url('./pages/Home/HomeDivisions/HomeHero.css');
+@import url('./pages/MisMascotas/MisMascotas.css');
 @import url('./pages/PerfilMascota/PerfilMascota.css');
 @import url('./pages/PerfilUsuario/PerfilUsuario.css');
 @import url('./pages/ProductoIndividual/ProductoIndividual.css');
