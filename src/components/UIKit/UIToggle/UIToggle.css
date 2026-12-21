@@ -54,6 +54,12 @@
   background-color: var(--primario-90-color);
 }
 
+.ui-toggle__input:checked:hover:not(:disabled)
+  + .ui-toggle__track {
+  background-color: var(--primario-90-color);
+  border-color: var(--primario-90-color);
+}
+
 .ui-toggle__input:checked
   + .ui-toggle__track
   .ui-toggle__thumb {
