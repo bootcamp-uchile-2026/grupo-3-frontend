@@ -37,6 +37,7 @@ export function obtenerApiBaseUrl(): string {
   if (!apiBaseUrl) {
     throw new ApiError("Falta configurar VITE_API_URL en el entorno.", null);
   }
+  if (import.meta.env.DEV) return "/api/v1";
   return apiBaseUrl;
 }
 

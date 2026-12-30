@@ -26,6 +26,13 @@
   object-fit: cover;
 }
 
+.datos-mascota__placeholder-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 20%;
+}
+
 .datos-mascota h1 {
   font-family: var(--font-family-heading-s), sans-serif;
   font-size: var(--font-size-heading-xs);

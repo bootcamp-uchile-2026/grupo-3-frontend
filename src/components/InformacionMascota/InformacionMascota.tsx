@@ -1,31 +1,38 @@
-export function InformacionMascota() {
+import type { MascotaApi } from '../../schemas/mascotas'
+
+type InformacionMascotaProps = {
+  mascota: MascotaApi
+}
+
+function mostrarLista(valores: string[] | null | undefined): string {
+  if (valores == null) return 'Sin información'
+  if (valores.length === 0) return 'Ninguna registrada'
+  return valores.join(', ')
+}
+
+export function InformacionMascota({ mascota }: InformacionMascotaProps) {
   return (
     <article className="bloque-informacion detalle-mascota__card">
       <div className="encabezado-bloque detalle-mascota__encabezado">
-        <h2>Peso y condiciones</h2>
+        <h2>Información adicional</h2>
       </div>
-
-      <p className="detalle-mascota__nota-ejemplo">
-        Valores ilustrativos de ejemplo; no corresponden a registros clínicos
-        reales.
-      </p>
 
       <dl className="detalle-mascota__condiciones">
         <div className="detalle-mascota__condicion">
-          <dt>Peso actual</dt>
-          <dd>1,2 kg <span>Ejemplo</span></dd>
+          <dt>Peso</dt>
+          <dd>{mascota.peso == null ? 'Sin información' : `${mascota.peso} kg`}</dd>
         </div>
         <div className="detalle-mascota__condicion">
-          <dt>Articulaciones</dt>
-          <dd>Sin observaciones <span>Ejemplo</span></dd>
+          <dt>Alergias registradas</dt>
+          <dd>{mostrarLista(mascota.alergias)}</dd>
         </div>
         <div className="detalle-mascota__condicion">
-          <dt>Piel y pelaje</dt>
-          <dd>Sin observaciones <span>Ejemplo</span></dd>
+          <dt>Enfermedades preexistentes</dt>
+          <dd>{mostrarLista(mascota.enfermedadesExistentes)}</dd>
         </div>
         <div className="detalle-mascota__condicion">
-          <dt>Digestivo</dt>
-          <dd>Sin observaciones <span>Ejemplo</span></dd>
+          <dt>Descripción</dt>
+          <dd>{mascota.descripcionMascota || 'Sin descripción'}</dd>
         </div>
       </dl>
     </article>

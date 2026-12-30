@@ -5,20 +5,27 @@ import { IconPaw } from '../UIKit/UIIcons/IconPaw'
 
 type DatosMascotaProps = {
   name: string
-  photo: string
+  photo?: string
   species: string
+  breed?: string
   age: string
   sex: string
 }
 
-export function DatosMascota({ name, photo, species, age, sex }: DatosMascotaProps) {
+export function DatosMascota({ name, photo, species, breed, age, sex }: DatosMascotaProps) {
   return (
     <section className="datos-mascota">
       <div className="imagen-mascota">
-        <img
-          src={photo}
-          alt={`Foto de ${name}`}
-        />
+        {photo ? (
+          <img src={photo} alt={`Foto de ${name}`} />
+        ) : (
+          <IconPaw
+            className="datos-mascota__placeholder-icon"
+            color="var(--primario-90-color)"
+            size={64}
+            aria-hidden="true"
+          />
+        )}
       </div>
 
       <h1>{name}</h1>
@@ -32,7 +39,7 @@ export function DatosMascota({ name, photo, species, age, sex }: DatosMascotaPro
             />
             Raza
           </dt>
-          <dd>{species}</dd>
+          <dd>{breed ?? species}</dd>
         </div>
         <div className="datos-mascota__fila">
           <dt>

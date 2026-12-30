@@ -18,6 +18,17 @@
     font-family: var(--font-family-primary), sans-serif;
 }
 
+.historial-medico__aviso-demostracion {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-base);
+    border-left: var(--size-xxs) solid var(--info-80-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--info-150-color);
+    color: var(--info-40-color);
+    font-size: var(--font-size-body-s);
+    line-height: var(--line-height-body-s);
+}
+
 .historial-medico__layout {
     display: grid;
     grid-template-columns: minmax(240px, 0.34fr) minmax(0, 0.66fr);
@@ -291,6 +302,10 @@
 @media (max-width: 900px) {
     .historial-medico {
         padding: var(--space-xl-2) var(--space-base);
+    }
+
+    .historial-medico__aviso-demostracion {
+        margin-bottom: var(--space-base);
     }
 
     .historial-medico__layout {
