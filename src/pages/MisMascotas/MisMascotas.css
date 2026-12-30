@@ -97,6 +97,15 @@
   object-fit: cover;
 }
 
+.mis-mascotas__photo-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-xl);
+  background-color: var(--b-n-blanco-color);
+}
+
 .mis-mascotas__details {
   display: flex;
   flex-direction: column;
@@ -172,6 +181,33 @@
 
 .mis-mascotas__view-button:hover {
   background-color: var(--terciario-150-color);
+}
+
+.mis-mascotas__status {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-base);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  background-color: var(--terciario-150-color);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.mis-mascotas__status--error {
+  background-color: var(--error-150-color);
+}
+
+.mis-mascotas__modal-helper {
+  color: var(--b-n-80-color);
+  font-size: var(--font-size-body-xs);
+  line-height: var(--line-height-body-xs);
+}
+
+.mis-mascotas__modal-error {
+  color: var(--error-40-color);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
 }
 
 @media (max-width: 900px) {

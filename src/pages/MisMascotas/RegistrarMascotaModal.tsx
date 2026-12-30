@@ -8,9 +8,13 @@ import { IconCamera } from '../../components/UIKit/UIIcons/IconCamera'
 import { IconChevronDown } from '../../components/UIKit/UIIcons/IconChevronDown'
 import { IconCircleQuestionMark } from '../../components/UIKit/UIIcons/IconCircleQuestionMark'
 import { IconX } from '../../components/UIKit/UIIcons/IconX'
+import { crearMascota } from '../../services/mascotas'
+import type { MascotaApi } from '../../schemas/mascotas'
 
 type RegistrarMascotaModalProps = {
+  duenioId: string
   onClose: () => void
+  onCreated: (mascota: MascotaApi) => void
 }
 
 type RegistrationForm = {
@@ -125,8 +129,14 @@ const AGE_UNITS: DropdownOption[] = [
   { value: 'meses', label: 'Meses' },
 ]
 
-export function RegistrarMascotaModal({ onClose }: RegistrarMascotaModalProps) {
+export function RegistrarMascotaModal({
+  duenioId,
+  onClose,
+  onCreated,
+}: RegistrarMascotaModalProps) {
   const [form, setForm] = useState<RegistrationForm>(INITIAL_FORM)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const breedOptions = BREEDS_BY_TYPE[form.petType] ?? []
 
   useEffect(() => {
@@ -151,9 +161,54 @@ export function RegistrarMascotaModal({ onClose }: RegistrarMascotaModalProps) {
     updateField('photoName', event.target.files?.[0]?.name ?? '')
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    onClose()
+    if (isSubmitting) return
+    setSubmitError(null)
+
+    if (form.unknownBirthDate) {
+      setSubmitError(
+        'El backend requiere una fecha de nacimiento válida. La edad aproximada no se puede guardar todavía.',
+      )
+      return
+    }
+
+    const especie = PET_TYPES.find((option) => option.value === form.petType)?.label
+    const raza = breedOptions.find((option) => option.value === form.breed)?.label
+    const alergias = form.allergies
+      .split(',')
+      .map((value) => value.trim())
+      .filter(Boolean)
+    const enfermedadesExistentes = form.illnesses
+      .split(',')
+      .map((value) => value.trim())
+      .filter(Boolean)
+
+    setIsSubmitting(true)
+    try {
+      const mascota = await crearMascota({
+        nombre: form.name,
+        raza: raza ?? form.breed,
+        fechaNacimiento: `${form.year}-${form.month}-${form.day}`,
+        duenioId,
+        ...(especie && { especie }),
+        ...(form.sex && { sexo: form.sex }),
+        ...(form.weight.trim() && { peso: Number(form.weight) }),
+        ...(alergias.length > 0 && { alergias }),
+        ...(enfermedadesExistentes.length > 0 && { enfermedadesExistentes }),
+        ...(form.description.trim() && { descripcionMascota: form.description.trim() }),
+      })
+      onCreated(mascota)
+      onClose()
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo registrar la mascota. Inténtalo nuevamente.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   function handleUnknownBirthDateChange(checked: boolean) {
@@ -206,12 +261,16 @@ export function RegistrarMascotaModal({ onClose }: RegistrarMascotaModalProps) {
                 {form.photoName || 'Agregar fotografía'}
               </span>
             </label>
+            <p className="mis-mascotas__modal-helper">
+              La foto seleccionada no se enviará: el backend recibe una URL y no tiene carga de archivos.
+            </p>
 
             <div className="mis-mascotas__modal-identity-fields">
               <UIInput
                 label="Nombre de la mascota"
                 name="nombre"
                 value={form.name}
+                required
                 onChange={(value) => updateField('name', value)}
               />
 
@@ -326,6 +385,11 @@ export function RegistrarMascotaModal({ onClose }: RegistrarMascotaModalProps) {
                 />
               </div>
             )}
+            {form.unknownBirthDate && (
+              <p className="mis-mascotas__modal-helper" role="note">
+                La edad aproximada no se envía porque el backend exige fecha de nacimiento.
+              </p>
+            )}
           </fieldset>
 
           <aside className="mis-mascotas__modal-info" role="note">
@@ -381,12 +445,18 @@ export function RegistrarMascotaModal({ onClose }: RegistrarMascotaModalProps) {
             />
           </label>
 
+          {submitError && (
+            <p className="mis-mascotas__modal-error" role="alert">
+              {submitError}
+            </p>
+          )}
+
           <footer className="mis-mascotas__modal-actions">
             <UIButton variant="tertiary" size="M" onClick={onClose}>
               Cancelar
             </UIButton>
-            <UIButton variant="primary" size="M" type="submit">
-              Registrar mascota
+            <UIButton variant="primary" size="M" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Registrando…' : 'Registrar mascota'}
             </UIButton>
           </footer>
         </form>

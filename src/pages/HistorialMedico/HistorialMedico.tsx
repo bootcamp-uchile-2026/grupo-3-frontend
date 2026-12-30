@@ -43,6 +43,10 @@ export function HistorialMedico() {
 
   return (
     <section className="historial-medico">
+      <p className="historial-medico__aviso-demostracion" role="note">
+        Esta vista contiene datos de demostración, incluida la mascota. No son registros clínicos
+        reales ni corresponden a una cuenta; la integración del historial aún está pendiente.
+      </p>
       <div className="historial-medico__layout">
         <aside className="historial-medico__mascota">
           <DatosMascota
